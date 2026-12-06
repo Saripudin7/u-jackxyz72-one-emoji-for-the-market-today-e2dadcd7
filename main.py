@@ -20,21 +20,35 @@ import unicodedata
 # U+1FAE0 MELTING FACE -- the single emoji for the market today.
 EMOJI = "\U0001FAE0"
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT", "/output")
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+# Code points that would turn one glyph into a sequence: variation
+# selectors, zero-width joiners and combining marks. A valid entry
+# holds none of them.
+FORBIDDEN_CATEGORIES = {"Mn", "Me", "Cf"}
 
 
 def validate(text):
-    """Guard: the entry must be exactly one emoji, nothing else."""
+    """Guard: the entry must be exactly one emoji, nothing else.
+
+    One code point, NFC-stable (no decomposed form), category So,
+    named MELTING FACE, with no variation selector, joiner or
+    combining mark attached -- so the file holds one glyph and the
+    gate counts one character.
+    """
     if len(text) != 1:
         raise ValueError("entry must be exactly one character, got %d" % len(text))
     if text != EMOJI:
         raise ValueError("entry must be the chosen emoji")
+    if unicodedata.normalize("NFC", text) != text:
+        raise ValueError("entry must be in NFC normal form")
     if text.isspace():
         raise ValueError("entry must not be whitespace")
     # U+1FAE0 is category So (Symbol, other): a single emoji glyph.
     if unicodedata.category(text) != "So":
         raise ValueError("entry must be a single emoji symbol")
+    if unicodedata.category(text) in FORBIDDEN_CATEGORIES:
+        raise ValueError("entry must not carry a modifier or joiner")
+    if unicodedata.name(text, "") != "MELTING FACE":
+        raise ValueError("entry must be U+1FAE0 MELTING FACE")
     encoded = text.encode("utf-8")
     if not 1 <= len(encoded) <= 280:
         raise ValueError("entry must be 1-280 bytes, got %d" % len(encoded))
@@ -43,11 +57,18 @@ def validate(text):
 
 def main():
     encoded = validate(EMOJI)
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT", "/output")
+    output_file = os.path.join(output_dir, "entry.txt")
+    os.makedirs(output_dir, exist_ok=True)
     # No trailing newline: the rules want one emoji and nothing else.
-    with open(OUTPUT_FILE, "wb") as f:
+    with open(output_file, "wb") as f:
         f.write(encoded)
-    print("wrote %s (%d bytes)" % (OUTPUT_FILE, len(encoded)))
+    # Read back: the file must hold exactly the validated emoji bytes.
+    with open(output_file, "rb") as f:
+        if f.read() != encoded:
+            raise ValueError("written file differs from validated entry")
+    print("wrote %s (%d bytes, U+1FAE0 %s)"
+          % (output_file, len(encoded), unicodedata.name(EMOJI)))
     return 0
 
 

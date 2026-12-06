@@ -1,8 +1,10 @@
 # One Emoji for the Market Today
 
-![Competition](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7.svg)
-![Rank](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/Saripudin7/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/rank.svg)
-![Reward](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/Saripudin7/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/reward.svg)
+<!-- SPDX-License-Identifier: MIT -->
+
+[![make.fun · u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
+[![rank](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/Saripudin7/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
+[![reward](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/Saripudin7/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
 
 One emoji for the market today. One emoji only, no words.
 
@@ -21,7 +23,9 @@ watching it.
 
 `main.py` (Python standard library only) writes exactly one emoji to
 `entry.txt` — no words, no trailing newline — with a validation guard
-that rejects anything but that single emoji.
+that rejects anything but that single emoji: one code point, NFC-stable,
+category So, named MELTING FACE, no variation selector, joiner or
+combining mark. The written bytes are read back and checked.
 
 ```sh
 python3 main.py
@@ -33,5 +37,3 @@ the `MAKEFUN_OUTPUT` environment variable.
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-SPDX-License-Identifier: MIT
